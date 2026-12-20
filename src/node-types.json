@@ -5418,6 +5418,10 @@
           "named": true
         },
         {
+          "type": "member_modifier",
+          "named": true
+        },
+        {
           "type": "modifiers",
           "named": true
         },
@@ -12952,6 +12956,10 @@
         },
         {
           "type": "inheritance_modifier",
+          "named": true
+        },
+        {
+          "type": "member_modifier",
           "named": true
         },
         {
@@ -22647,6 +22655,10 @@
           "named": true
         },
         {
+          "type": "member_modifier",
+          "named": true
+        },
+        {
           "type": "modifiers",
           "named": true
         },
@@ -29802,6 +29814,10 @@
         },
         {
           "type": "inheritance_modifier",
+          "named": true
+        },
+        {
+          "type": "member_modifier",
           "named": true
         },
         {

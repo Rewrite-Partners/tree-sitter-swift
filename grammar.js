@@ -195,6 +195,10 @@ module.exports = grammar({
     [$._contextual_simple_identifier, $._consume_operator],
     // `unsafe` is a contextual keyword: identifier in most positions, operator in `unsafe x`.
     [$._contextual_simple_identifier, $._unsafe_operator],
+    // `nonisolated` is a contextual keyword: a modifier before a declaration, an identifier elsewhere.
+    [$._contextual_simple_identifier, $._nonisolated_unsafe, $.member_modifier],
+    [$._contextual_simple_identifier, $._nonisolated_unsafe],
+    [$._contextual_simple_identifier, $.member_modifier],
   ],
   extras: ($) => [
     $.comment,
@@ -304,6 +308,7 @@ module.exports = grammar({
         "discard",
         "each",
         "lazy",
+        "nonisolated",
         "repeat",
         "package",
         "unsafe",
@@ -2138,8 +2143,11 @@ module.exports = grammar({
       choice(
         $.ownership_modifier,
         $.inheritance_modifier,
-        $.property_behavior_modifier
+        $.property_behavior_modifier,
+        // The one member modifier a local variable may carry: `nonisolated(unsafe) let x = y`.
+        alias($._nonisolated_unsafe, $.member_modifier)
       ),
+    _nonisolated_unsafe: ($) => seq("nonisolated", "(", "unsafe", ")"),
     property_behavior_modifier: ($) => "lazy",
     type_modifiers: ($) => repeat1($.attribute),
     member_modifier: ($) =>
@@ -2147,12 +2155,10 @@ module.exports = grammar({
         "override",
         "convenience",
         "required",
-        // `nonisolated` may optionally take a parenthesized argument: `nonisolated(unsafe)`
-        // (SE-0414-style escape hatch) or `nonisolated(nonsending)` (SE-0461).
-        seq(
-          "nonisolated",
-          optional(seq("(", choice("unsafe", "nonsending"), ")"))
-        )
+        // `nonisolated` may optionally take a parenthesized argument: `nonisolated(nonsending)`
+        // (SE-0461), or `nonisolated(unsafe)` (SE-0414-style escape hatch), which a local variable
+        // may carry too and so is a locally permitted modifier.
+        seq("nonisolated", optional(seq("(", "nonsending", ")")))
       ),
     visibility_modifier: ($) =>
       seq(

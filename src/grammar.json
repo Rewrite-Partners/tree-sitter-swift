@@ -183,6 +183,10 @@
         },
         {
           "type": "STRING",
+          "value": "nonisolated"
+        },
+        {
+          "type": "STRING",
           "value": "repeat"
         },
         {
@@ -11014,6 +11018,36 @@
         {
           "type": "SYMBOL",
           "name": "property_behavior_modifier"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_nonisolated_unsafe"
+          },
+          "named": true,
+          "value": "member_modifier"
+        }
+      ]
+    },
+    "_nonisolated_unsafe": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "nonisolated"
+        },
+        {
+          "type": "STRING",
+          "value": "("
+        },
+        {
+          "type": "STRING",
+          "value": "unsafe"
+        },
+        {
+          "type": "STRING",
+          "value": ")"
         }
       ]
     },
@@ -11061,17 +11095,8 @@
                       "value": "("
                     },
                     {
-                      "type": "CHOICE",
-                      "members": [
-                        {
-                          "type": "STRING",
-                          "value": "unsafe"
-                        },
-                        {
-                          "type": "STRING",
-                          "value": "nonsending"
-                        }
-                      ]
+                      "type": "STRING",
+                      "value": "nonsending"
                     },
                     {
                       "type": "STRING",
@@ -11937,6 +11962,19 @@
     [
       "_contextual_simple_identifier",
       "_unsafe_operator"
+    ],
+    [
+      "_contextual_simple_identifier",
+      "_nonisolated_unsafe",
+      "member_modifier"
+    ],
+    [
+      "_contextual_simple_identifier",
+      "_nonisolated_unsafe"
+    ],
+    [
+      "_contextual_simple_identifier",
+      "member_modifier"
     ]
   ],
   "precedences": [],

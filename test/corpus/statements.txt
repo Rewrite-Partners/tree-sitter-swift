@@ -1643,3 +1643,60 @@ func f() throws {
                 (value_arguments
                   (value_argument
                     (simple_identifier)))))))))))
+
+================================================================================
+nonisolated(unsafe) local variable
+================================================================================
+
+func send() {
+    nonisolated(unsafe) let request = request
+    nonisolated(unsafe) var count = 0
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    (simple_identifier)
+    (function_body
+      (statements
+        (property_declaration
+          (member_modifier)
+          (value_binding_pattern)
+          (pattern
+            (simple_identifier))
+          (simple_identifier))
+        (property_declaration
+          (member_modifier)
+          (value_binding_pattern)
+          (pattern
+            (simple_identifier))
+          (integer_literal))))))
+
+================================================================================
+nonisolated as an identifier
+================================================================================
+
+func send() {
+    let nonisolated = 1
+    nonisolated(count)
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    (simple_identifier)
+    (function_body
+      (statements
+        (property_declaration
+          (value_binding_pattern)
+          (pattern
+            (simple_identifier))
+          (integer_literal))
+        (call_expression
+          (simple_identifier)
+          (call_suffix
+            (value_arguments
+              (value_argument
+                (simple_identifier)))))))))
